@@ -22,6 +22,7 @@
 #include "oil_icon.h"
 #include "oil_warmup_bar.h"
 #include "crank_voltage.h"
+#include "wiper.h"
 
 // --- HARDWARE PIN ASSIGNMENTS ---
 #define TFT_CS        0   // Display CS
@@ -78,6 +79,9 @@ const ElementLayout bottomRightUI = { .boxX = 226, .boxY = 105, .boxW = 88,  .bo
 const int lowBeamIconX = bottomLeftUI.boxX + 21;  // Centered inside 93px box
 const int lowBeamIconY = bottomLeftUI.boxY + 2;
 
+const int wiperIconX   = (320 - WIPER_WIDTH) / 2;     // Centered on screen
+const int wiperIconY   = bottomMidUI.boxY + 2;
+
 const int cruiseIconX  = bottomRightUI.boxX + 21; // Centered inside 93px box
 const int cruiseIconY  = bottomRightUI.boxY + 2;
 
@@ -103,6 +107,7 @@ void setup() {
   Serial.begin(115200);
   analogReadResolution(12);
   setupBlinkers();
+  setupWiper();
 
   pinMode(TFT_BL_PIN, OUTPUT);
   analogWrite(TFT_BL_PIN, 255);
@@ -118,6 +123,7 @@ void setup() {
 
 void loop() {
   handleComfortBlinkers();
+  handleWiper();
 
   bool headlightsOn = false;
   updateClusterIllumination(lastPwmDuty, headlightsOn);
@@ -203,12 +209,15 @@ void loop() {
   bool cruiseActive = (digitalRead(CRUISE_IN_PIN) == LOW);
   drawCruiseIcon(cruiseIconX, cruiseIconY, cruiseActive);
 
-// --- DYNAMIC OIL WARM-UP BAR / CRANK VOLTAGE UPDATE ---
+  // --- DYNAMIC OIL WARM-UP BAR ---
+  drawOilWarmupBar(oilTemp, sensorDisconnected, voltage);
+
+  // --- DYNAMIC CRANK VOLTAGE / WIPER ICON (bottomMidUI) ---
   bool crankActive = updateCrankDetection(voltage);
   if (crankActive) {
     drawCrankVoltage();
   } else {
-    drawOilWarmupBar(oilTemp, sensorDisconnected, voltage);
+    drawWiperIcon(wiperIconX, wiperIconY);
   }
 
   delay(10);

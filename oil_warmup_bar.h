@@ -126,12 +126,9 @@ inline void drawOilWarmupBar(float currentTemp, bool isDisconnected, float batte
   lastDrawnTemp = currentTemp;
   lastDrawnState = currentState;
 
-  // Draw Bar Outline with subtle rounded corners
-  tft.drawRoundRect(WARMUP_BAR_X, WARMUP_BAR_Y, WARMUP_BAR_W, WARMUP_BAR_H, 2, barColor);
-
   // Calculate Bar Fill (maps TEMP_BAR_START -> TEMP_FULL_READY to 0% -> 100%)
-  int innerW = WARMUP_BAR_W - 2;
-  int innerH = WARMUP_BAR_H - 2;
+  int innerW = WARMUP_BAR_W;
+  int innerH = WARMUP_BAR_H;
   int fillW = 0;
 
   if (!isDisconnected && currentTemp > -900.0) {
@@ -143,11 +140,11 @@ inline void drawOilWarmupBar(float currentTemp, bool isDisconnected, float batte
 
   // Draw active filled portion
   if (fillW > 0) {
-    tft.fillRect(WARMUP_BAR_X + 1, WARMUP_BAR_Y + 1, fillW, innerH, barColor);
+    tft.fillRect(WARMUP_BAR_X, WARMUP_BAR_Y, fillW, innerH, barColor);
   }
   // Clear unfilled portion to pure black
   if (innerW - fillW > 0) {
-    tft.fillRect(WARMUP_BAR_X + 1 + fillW, WARMUP_BAR_Y + 1, innerW - fillW, innerH, ST77XX_BLACK);
+    tft.fillRect(WARMUP_BAR_X + fillW, WARMUP_BAR_Y, innerW - fillW, innerH, ST77XX_BLACK);
   }
 }
 
