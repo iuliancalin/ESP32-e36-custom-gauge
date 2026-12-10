@@ -7,17 +7,17 @@
 
 extern Adafruit_ST7789 tft;
 
-// Geometry configuration (anchored inside bottomMidUI: X=92, Y=105, W=130, H=55)
-const int WARMUP_BOX_X = 92;
-const int WARMUP_BOX_Y = 105;
-const int WARMUP_BOX_W = 130;
-const int WARMUP_BOX_H = 55;
+// Geometry configuration (full-width thin bar right under top row, Y=91..99)
+const int WARMUP_BOX_X = 0;
+const int WARMUP_BOX_Y = 92;
+const int WARMUP_BOX_W = 320;
+const int WARMUP_BOX_H = 6;
 
-// Centered bold progress bar (18px tall, 110px wide, vertically centered)
-const int WARMUP_BAR_W = 110;
-const int WARMUP_BAR_H = 18;
-const int WARMUP_BAR_X = WARMUP_BOX_X + (WARMUP_BOX_W - WARMUP_BAR_W) / 2; // 102
-const int WARMUP_BAR_Y = WARMUP_BOX_Y + (WARMUP_BOX_H - WARMUP_BAR_H) / 2; // 123
+// Full-screen width thin progress bar (6px tall, 320px wide, right below top row)
+const int WARMUP_BAR_W = 320;
+const int WARMUP_BAR_H = 6;
+const int WARMUP_BAR_X = WARMUP_BOX_X;
+const int WARMUP_BAR_Y = WARMUP_BOX_Y;
 
 // Temperature thresholds
 const float TEMP_BAR_START  = 10.0; // Starts filling at 10°C
@@ -126,12 +126,12 @@ inline void drawOilWarmupBar(float currentTemp, bool isDisconnected, float batte
   lastDrawnTemp = currentTemp;
   lastDrawnState = currentState;
 
-  // Draw Bar Outline with rounded corners
-  tft.drawRoundRect(WARMUP_BAR_X, WARMUP_BAR_Y, WARMUP_BAR_W, WARMUP_BAR_H, 4, barColor);
+  // Draw Bar Outline with subtle rounded corners
+  tft.drawRoundRect(WARMUP_BAR_X, WARMUP_BAR_Y, WARMUP_BAR_W, WARMUP_BAR_H, 2, barColor);
 
   // Calculate Bar Fill (maps TEMP_BAR_START -> TEMP_FULL_READY to 0% -> 100%)
-  int innerW = WARMUP_BAR_W - 4;
-  int innerH = WARMUP_BAR_H - 4;
+  int innerW = WARMUP_BAR_W - 2;
+  int innerH = WARMUP_BAR_H - 2;
   int fillW = 0;
 
   if (!isDisconnected && currentTemp > -900.0) {
@@ -143,11 +143,11 @@ inline void drawOilWarmupBar(float currentTemp, bool isDisconnected, float batte
 
   // Draw active filled portion
   if (fillW > 0) {
-    tft.fillRect(WARMUP_BAR_X + 2, WARMUP_BAR_Y + 2, fillW, innerH, barColor);
+    tft.fillRect(WARMUP_BAR_X + 1, WARMUP_BAR_Y + 1, fillW, innerH, barColor);
   }
   // Clear unfilled portion to pure black
   if (innerW - fillW > 0) {
-    tft.fillRect(WARMUP_BAR_X + 2 + fillW, WARMUP_BAR_Y + 2, innerW - fillW, innerH, ST77XX_BLACK);
+    tft.fillRect(WARMUP_BAR_X + 1 + fillW, WARMUP_BAR_Y + 1, innerW - fillW, innerH, ST77XX_BLACK);
   }
 }
 
