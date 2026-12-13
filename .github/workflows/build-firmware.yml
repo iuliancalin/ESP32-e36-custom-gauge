@@ -32,8 +32,10 @@ jobs:
 
       - name: Compile Sketch
         run: |
-          mkdir -p build_out firmware
-          "$PWD/bin/arduino-cli" compile --fqbn esp32:esp32:esp32 --output-dir build_out sketch_e36_cluster.ino
+          mkdir -p build_out firmware sketch_e36_cluster
+          cp sketch_e36_cluster.ino *.h sketch_e36_cluster/
+          [ -d custom_fonts ] && cp -r custom_fonts sketch_e36_cluster/
+          "$PWD/bin/arduino-cli" compile --fqbn esp32:esp32:esp32 --output-dir build_out sketch_e36_cluster
           MERGED_BIN=$(find build_out -name "*.ino.merged.bin" | head -n 1)
           cp "$MERGED_BIN" firmware/sketch_e36_cluster.ino.merged.bin
 
