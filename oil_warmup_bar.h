@@ -20,7 +20,7 @@ const int WARMUP_BAR_X = WARMUP_BOX_X;
 const int WARMUP_BAR_Y = WARMUP_BOX_Y;
 
 // Temperature thresholds
-const float TEMP_BAR_START  = 10.0; // Starts filling at 10°C
+const float TEMP_BAR_START  = -5.0; // Starts filling at -5°C
 const float TEMP_COLD_MAX   = 40.0; // Below 40°C: Blue (Cold)
 const float TEMP_WARM_MAX   = 60.0; // 40°C - 60°C: YELLOW/AMBER (Warming up)
 const float TEMP_FULL_READY = 75.0; // 75°C: Progress bar reaches 100% full
