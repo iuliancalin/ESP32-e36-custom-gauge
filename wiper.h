@@ -8,8 +8,8 @@
 extern Adafruit_ST7789 tft;
 
 // --- HARDWARE PINS (Leave -1 until custom board GPIO pins are assigned) ---
-#define WIPER_IN_PIN   19   // TODO: Set wiper stalk input GPIO pin
-#define WIPER_OUT_PIN  15   // TODO: Set P-MOSFET gate/driver output GPIO pin
+#define WIPER_IN_PIN   -1   // TODO: Set wiper stalk input GPIO pin
+#define WIPER_OUT_PIN  -1   // TODO: Set P-MOSFET gate/driver output GPIO pin
 
 // Signal & P-MOSFET Output Logic
 #define WIPER_ACTIVE_IN  LOW   // Input active level (INPUT_PULLUP -> LOW when triggered)
