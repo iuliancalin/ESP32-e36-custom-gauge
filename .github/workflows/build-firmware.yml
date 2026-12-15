@@ -3,6 +3,9 @@ name: Build ESP32 Merged Firmware
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'firmware/**'
   workflow_dispatch:
 
 permissions:
@@ -10,10 +13,13 @@ permissions:
 
 jobs:
   build:
+    if: "!contains(github.event.head_commit.message, 'chore: auto-build')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
 
       - name: Install Arduino CLI
         run: |
@@ -39,9 +45,118 @@ jobs:
           MERGED_BIN=$(find build_out -name "*.ino.merged.bin" | head -n 1)
           cp "$MERGED_BIN" firmware/sketch_e36_cluster.ino.merged.bin
 
-      - name: Commit Updated .bin to Repo
+      - name: Generate Firmware Manifest & Changelog
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - << 'EOF'
+          import json
+          import os
+          import subprocess
+
+          MODULE_MAP = {
+              "oil_warmup_bar.h": "Oil Warmup Bar",
+              "oil_icon.h": "Oil Warmup Bar",
+              "crank_voltage.h": "Crank Voltage",
+              "wiper.h": "Wiper",
+              "wiper_icon.h": "Wiper",
+              "comfort_blinker.h": "Comfort Blinker",
+              "cruise_control.h": "Cruise Control",
+              "cruise_control_icon.h": "Cruise Control",
+              "Illumination.h": "Illumination",
+              "low_beam_icon.h": "Illumination",
+              "sensor_parameter.h": "Sensors",
+              "battery_icon.h": "Battery",
+              "splash_screen.h": "Splash Screen",
+              "sketch_e36_cluster.ino": "Core / Layout",
+              ".github/workflows/build-firmware.yml": "CI / Build",
+          }
+
+          version = f"1.0.{os.environ.get('RUN_NUMBER', '0')}"
+          bin_path = "firmware/sketch_e36_cluster.ino.merged.bin"
+          bin_size = os.path.getsize(bin_path) if os.path.exists(bin_path) else 0
+
+          # 1. ESP Web Tools manifest.json
+          manifest = {
+              "name": "BMW E36 Custom Cluster",
+              "version": version,
+              "new_install_prompt_erase": False,
+              "builds": [
+                  {
+                      "chipFamily": "ESP32",
+                      "parts": [
+                          {"path": "sketch_e36_cluster.ino.merged.bin", "offset": 0}
+                      ],
+                  }
+              ],
+          }
+          with open("firmware/manifest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, indent=2)
+
+          # 2. Structured changelog.json (excluding bot auto-build commits)
+          raw_log = subprocess.check_output(
+              ["git", "log", "-n", "40", "--pretty=format:%H|%h|%aI|%s"],
+              text=True,
+          ).splitlines()
+
+          entries = []
+          for line in raw_log:
+              if not line.strip():
+                  continue
+              sha, short_sha, date, subject = line.split("|", 3)
+              if subject.startswith("chore: auto-build"):
+                  continue
+
+              numstat = subprocess.check_output(
+                  ["git", "show", "--numstat", "--format=", sha], text=True
+              ).splitlines()
+
+              files = []
+              modules = []
+              for stat in numstat:
+                  parts = stat.split("\t")
+                  if len(parts) != 3:
+                      continue
+                  adds, dels, path = parts
+                  if path.startswith("firmware/"):
+                      continue
+                  files.append({"file": path, "added": adds, "deleted": dels})
+                  mod = MODULE_MAP.get(path)
+                  if mod and mod not in modules:
+                      modules.append(mod)
+
+              file_summary = ", ".join(
+                  f"{f['file']} (+{f['added']}/-{f['deleted']})" for f in files[:4]
+              )
+              if len(files) > 4:
+                  file_summary += f" (+{len(files) - 4} more)"
+
+              entries.append(
+                  {
+                      "sha": sha,
+                      "shortSha": short_sha,
+                      "date": date,
+                      "title": subject,
+                      "modules": modules,
+                      "files": files,
+                      "summary": file_summary,
+                  }
+              )
+              if len(entries) >= 20:
+                  break
+
+          changelog = {
+              "latestVersion": version,
+              "binSizeBytes": bin_size,
+              "entries": entries,
+          }
+          with open("firmware/changelog.json", "w", encoding="utf-8") as f:
+              json.dump(changelog, f, indent=2)
+          EOF
+
+      - name: Commit Updated Firmware & Metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add firmware/sketch_e36_cluster.ino.merged.bin
+          git add firmware/sketch_e36_cluster.ino.merged.bin firmware/manifest.json firmware/changelog.json
           git diff --staged --quiet || (git commit -m "chore: auto-build firmware binary" && git push)
