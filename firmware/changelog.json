@@ -1,24 +1,7 @@
 {
-  "latestVersion": "1.0.9",
+  "latestVersion": "1.0.10",
   "binSizeBytes": 4194304,
   "entries": [
-    {
-      "sha": "c35bd7eb5ddbe0187e32f5c1d5af7b00f9ea8cb6",
-      "shortSha": "c35bd7e",
-      "date": "2026-12-15T18:35:39+01:00",
-      "title": "Generate firmware manifest.json and structured changelog.json in CI",
-      "modules": [
-        "CI / Build"
-      ],
-      "files": [
-        {
-          "file": ".github/workflows/build-firmware.yml",
-          "added": "117",
-          "deleted": "2"
-        }
-      ],
-      "summary": ".github/workflows/build-firmware.yml (+117/-2)"
-    },
     {
       "sha": "dd35b9434ae436e4959946846bc94fba993a0f53",
       "shortSha": "dd35b94",
@@ -71,188 +54,192 @@
       "summary": "wiper.h (+2/-2)"
     },
     {
-      "sha": "9646158fb76b7154219606349f5741cc1e647365",
-      "shortSha": "9646158",
-      "date": "2026-12-13T15:24:09+01:00",
-      "title": "Update build-firmware.yml",
+      "sha": "66e173cd80925ea0da897c95c6c33fcaf5164e06",
+      "shortSha": "66e173c",
+      "date": "2026-12-10T20:48:42+01:00",
+      "title": "Remove warmup bar outline and add wiper interval module and icon placeholder",
       "modules": [
-        "CI / Build"
+        "Oil Warmup Bar",
+        "Core / Layout",
+        "Wiper"
       ],
       "files": [
         {
-          "file": ".github/workflows/build-firmware.yml",
+          "file": "oil_warmup_bar.h",
           "added": "4",
-          "deleted": "2"
-        }
-      ],
-      "summary": ".github/workflows/build-firmware.yml (+4/-2)"
-    },
-    {
-      "sha": "5a9b35f575ff6f00ee8d2b5274defebbcdadde5e",
-      "shortSha": "5a9b35f",
-      "date": "2026-12-13T15:14:42+01:00",
-      "title": "Update library installation and compile command in workflow",
-      "modules": [
-        "CI / Build"
-      ],
-      "files": [
+          "deleted": "7"
+        },
         {
-          "file": ".github/workflows/build-firmware.yml",
-          "added": "2",
-          "deleted": "3"
-        }
-      ],
-      "summary": ".github/workflows/build-firmware.yml (+2/-3)"
-    },
-    {
-      "sha": "590ea07cdf0fa3d6c828c5a7e87c4b285a5ae31b",
-      "shortSha": "590ea07",
-      "date": "2026-12-13T15:08:46+01:00",
-      "title": "Update build-firmware.yml",
-      "modules": [
-        "CI / Build"
-      ],
-      "files": [
-        {
-          "file": ".github/workflows/build-firmware.yml",
+          "file": "sketch_e36_cluster.ino",
           "added": "11",
-          "deleted": "9"
-        }
-      ],
-      "summary": ".github/workflows/build-firmware.yml (+11/-9)"
-    },
-    {
-      "sha": "759cf1c1d2213194c83f1558af372f0a9d83ad2e",
-      "shortSha": "759cf1c",
-      "date": "2026-12-13T15:05:56+01:00",
-      "title": "Update build-firmware.yml",
-      "modules": [
-        "CI / Build"
-      ],
-      "files": [
+          "deleted": "2"
+        },
         {
-          "file": ".github/workflows/build-firmware.yml",
-          "added": "9",
-          "deleted": "9"
-        }
-      ],
-      "summary": ".github/workflows/build-firmware.yml (+9/-9)"
-    },
-    {
-      "sha": "d18a562c3dad264f8959cbda48daf864530cbaca",
-      "shortSha": "d18a562",
-      "date": "2026-12-13T15:02:26+01:00",
-      "title": "Add GitHub Actions workflow for ESP32 firmware build",
-      "modules": [
-        "CI / Build"
-      ],
-      "files": [
+          "file": "wiper.h",
+          "added": "172",
+          "deleted": "0"
+        },
         {
-          "file": ".github/workflows/build-firmware.yml",
-          "added": "44",
+          "file": "wiper_icon.h",
+          "added": "18",
           "deleted": "0"
         }
       ],
-      "summary": ".github/workflows/build-firmware.yml (+44/-0)"
+      "summary": "oil_warmup_bar.h (+4/-7), sketch_e36_cluster.ino (+11/-2), wiper.h (+172/-0), wiper_icon.h (+18/-0)"
     },
     {
-      "sha": "96ff4df81445e86dbff0beaff5dc5a57fe4ca335",
-      "shortSha": "96ff4df",
-      "date": "2026-12-13T14:59:05+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino_flashed.bin",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "9fb6cd942e1a9408d2c5a5d816cb7d5de7cca3a4",
+      "shortSha": "9fb6cd9",
+      "date": "2026-12-10T20:01:05+01:00",
+      "title": "Move oil warmup bar to thin full-width bar under top row",
+      "modules": [
+        "Oil Warmup Bar"
+      ],
+      "files": [
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "17",
+          "deleted": "17"
+        }
+      ],
+      "summary": "oil_warmup_bar.h (+17/-17)"
     },
     {
-      "sha": "31514e89cf694d7806dff59a946d3536233adcca",
-      "shortSha": "31514e8",
-      "date": "2026-12-13T14:58:58+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.partitions_flashed.bin",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "42b8198f0d1e202822cfe9cf0ca74b5db5d3039c",
+      "shortSha": "42b8198",
+      "date": "2026-10-25T09:18:31+01:00",
+      "title": "Adjust oil warmup bar start temperature and shorten splash screen duration",
+      "modules": [
+        "Oil Warmup Bar",
+        "Splash Screen"
+      ],
+      "files": [
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "5",
+          "deleted": "4"
+        },
+        {
+          "file": "splash_screen.h",
+          "added": "3",
+          "deleted": "3"
+        }
+      ],
+      "summary": "oil_warmup_bar.h (+5/-4), splash_screen.h (+3/-3)"
     },
     {
-      "sha": "79d20e6bb700f030622b80fdfce8d8c8634494f6",
-      "shortSha": "79d20e6",
-      "date": "2026-12-13T14:58:51+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.partitions.bin",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "8c418234a48565479cb8ac24d120c7e2087010a1",
+      "shortSha": "8c41823",
+      "date": "2026-10-23T21:00:46+02:00",
+      "title": "Fix warmup bar redraw on restart and raise crank exit threshold to 13.0V",
+      "modules": [
+        "Crank Voltage",
+        "Oil Warmup Bar",
+        "Core / Layout"
+      ],
+      "files": [
+        {
+          "file": "crank_voltage.h",
+          "added": "1",
+          "deleted": "2"
+        },
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "5",
+          "deleted": "4"
+        },
+        {
+          "file": "sketch_e36_cluster.ino",
+          "added": "1",
+          "deleted": "1"
+        }
+      ],
+      "summary": "crank_voltage.h (+1/-2), oil_warmup_bar.h (+5/-4), sketch_e36_cluster.ino (+1/-1)"
     },
     {
-      "sha": "2d42f90bf3691c599f8d531800e5c40ffb353211",
-      "shortSha": "2d42f90",
-      "date": "2026-12-13T14:58:43+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.map",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "3b82908d0570a414c57a348fd6bae338999e765d",
+      "shortSha": "3b82908",
+      "date": "2026-10-23T18:50:55+02:00",
+      "title": "Refactor crank voltage thresholds and baseline handling",
+      "modules": [
+        "Crank Voltage"
+      ],
+      "files": [
+        {
+          "file": "crank_voltage.h",
+          "added": "36",
+          "deleted": "22"
+        }
+      ],
+      "summary": "crank_voltage.h (+36/-22)"
     },
     {
-      "sha": "4e1eeb70c9c34c914582d6783ab6ba8cda43f391",
-      "shortSha": "4e1eeb7",
-      "date": "2026-12-13T14:58:34+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.elf",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "6ff481d17d57b8a0cd92828e0c21fd92c96f9425",
+      "shortSha": "6ff481d",
+      "date": "2026-10-23T18:46:54+02:00",
+      "title": "Reduce crank display duration from 10000ms to 5000ms",
+      "modules": [
+        "Crank Voltage"
+      ],
+      "files": [
+        {
+          "file": "crank_voltage.h",
+          "added": "1",
+          "deleted": "1"
+        }
+      ],
+      "summary": "crank_voltage.h (+1/-1)"
     },
     {
-      "sha": "fe608ece6a57e3137be0290f765f62533131ff91",
-      "shortSha": "fe608ec",
-      "date": "2026-12-13T14:58:26+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.bootloader_flashed.bin",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "cec3726e22bfe0602c66fb9c3f4d0df5d9d1eeb3",
+      "shortSha": "cec3726",
+      "date": "2026-10-23T18:38:17+02:00",
+      "title": "Change barColor for STATE_COLD to a new value",
+      "modules": [
+        "Oil Warmup Bar"
+      ],
+      "files": [
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "1",
+          "deleted": "1"
+        }
+      ],
+      "summary": "oil_warmup_bar.h (+1/-1)"
     },
     {
-      "sha": "9d72bd82f0b55f93f07e179b3e438e52b52cb4e9",
-      "shortSha": "9d72bd8",
-      "date": "2026-12-13T14:58:19+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.bootloader.bin",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "48424b2fe16f4dd57b43362addbf0c6aa9dd8793",
+      "shortSha": "48424b2",
+      "date": "2026-10-23T18:32:56+02:00",
+      "title": "Modify drawOilWarmupBar to include battery voltage",
+      "modules": [
+        "Oil Warmup Bar"
+      ],
+      "files": [
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "19",
+          "deleted": "2"
+        }
+      ],
+      "summary": "oil_warmup_bar.h (+19/-2)"
     },
     {
-      "sha": "fc58e2eb03141d04c48f37e99b14d41f815f4750",
-      "shortSha": "fc58e2e",
-      "date": "2026-12-13T14:58:10+01:00",
-      "title": "Delete firmware/sketch_e36_cluster.ino.bin",
-      "modules": [],
-      "files": [],
-      "summary": ""
-    },
-    {
-      "sha": "e1b0db9ec696a92c164b2eee8409993b12956bd9",
-      "shortSha": "e1b0db9",
-      "date": "2026-12-13T14:58:03+01:00",
-      "title": "Delete firmware/sdkconfig",
-      "modules": [],
-      "files": [],
-      "summary": ""
-    },
-    {
-      "sha": "26e315e6f9a2e7ba3b12bef839aef9b37ef93be2",
-      "shortSha": "26e315e",
-      "date": "2026-12-13T14:57:54+01:00",
-      "title": "Delete firmware/partitions.csv",
-      "modules": [],
-      "files": [],
-      "summary": ""
-    },
-    {
-      "sha": "4ba2fbf33253d95bad2acba3ce1da21cdad0aebc",
-      "shortSha": "4ba2fbf",
-      "date": "2026-12-13T14:57:45+01:00",
-      "title": "Delete firmware/manifest.json",
-      "modules": [],
-      "files": [],
-      "summary": ""
+      "sha": "7269fc58114ae08ea55133417ae4fea6eb8e7198",
+      "shortSha": "7269fc5",
+      "date": "2026-10-23T18:32:35+02:00",
+      "title": "Adjust crank voltage thresholds and add timeout handling",
+      "modules": [
+        "Crank Voltage"
+      ],
+      "files": [
+        {
+          "file": "crank_voltage.h",
+          "added": "27",
+          "deleted": "13"
+        }
+      ],
+      "summary": "crank_voltage.h (+27/-13)"
     }
   ]
 }
