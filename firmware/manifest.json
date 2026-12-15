@@ -1,0 +1,16 @@
+{
+  "name": "BMW E36 Custom Cluster",
+  "version": "1.0.9",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "sketch_e36_cluster.ino.merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

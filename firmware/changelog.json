@@ -1,0 +1,258 @@
+{
+  "latestVersion": "1.0.9",
+  "binSizeBytes": 4194304,
+  "entries": [
+    {
+      "sha": "c35bd7eb5ddbe0187e32f5c1d5af7b00f9ea8cb6",
+      "shortSha": "c35bd7e",
+      "date": "2026-12-15T18:35:39+01:00",
+      "title": "Generate firmware manifest.json and structured changelog.json in CI",
+      "modules": [
+        "CI / Build"
+      ],
+      "files": [
+        {
+          "file": ".github/workflows/build-firmware.yml",
+          "added": "117",
+          "deleted": "2"
+        }
+      ],
+      "summary": ".github/workflows/build-firmware.yml (+117/-2)"
+    },
+    {
+      "sha": "dd35b9434ae436e4959946846bc94fba993a0f53",
+      "shortSha": "dd35b94",
+      "date": "2026-12-14T06:31:56Z",
+      "title": "Update wiper pin definitions to -1 for custom board",
+      "modules": [
+        "Wiper"
+      ],
+      "files": [
+        {
+          "file": "wiper.h",
+          "added": "2",
+          "deleted": "2"
+        }
+      ],
+      "summary": "wiper.h (+2/-2)"
+    },
+    {
+      "sha": "fa5070d33edb7287c32ff052b7a14fec5dd10885",
+      "shortSha": "fa5070d",
+      "date": "2026-12-14T06:31:09Z",
+      "title": "Change temperature threshold for filling start",
+      "modules": [
+        "Oil Warmup Bar"
+      ],
+      "files": [
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "1",
+          "deleted": "1"
+        }
+      ],
+      "summary": "oil_warmup_bar.h (+1/-1)"
+    },
+    {
+      "sha": "05a83521b9fdc86bf4c2fd81877b0eab55ceb3ae",
+      "shortSha": "05a8352",
+      "date": "2026-12-13T15:35:19+01:00",
+      "title": "Update wiper.h",
+      "modules": [
+        "Wiper"
+      ],
+      "files": [
+        {
+          "file": "wiper.h",
+          "added": "2",
+          "deleted": "2"
+        }
+      ],
+      "summary": "wiper.h (+2/-2)"
+    },
+    {
+      "sha": "9646158fb76b7154219606349f5741cc1e647365",
+      "shortSha": "9646158",
+      "date": "2026-12-13T15:24:09+01:00",
+      "title": "Update build-firmware.yml",
+      "modules": [
+        "CI / Build"
+      ],
+      "files": [
+        {
+          "file": ".github/workflows/build-firmware.yml",
+          "added": "4",
+          "deleted": "2"
+        }
+      ],
+      "summary": ".github/workflows/build-firmware.yml (+4/-2)"
+    },
+    {
+      "sha": "5a9b35f575ff6f00ee8d2b5274defebbcdadde5e",
+      "shortSha": "5a9b35f",
+      "date": "2026-12-13T15:14:42+01:00",
+      "title": "Update library installation and compile command in workflow",
+      "modules": [
+        "CI / Build"
+      ],
+      "files": [
+        {
+          "file": ".github/workflows/build-firmware.yml",
+          "added": "2",
+          "deleted": "3"
+        }
+      ],
+      "summary": ".github/workflows/build-firmware.yml (+2/-3)"
+    },
+    {
+      "sha": "590ea07cdf0fa3d6c828c5a7e87c4b285a5ae31b",
+      "shortSha": "590ea07",
+      "date": "2026-12-13T15:08:46+01:00",
+      "title": "Update build-firmware.yml",
+      "modules": [
+        "CI / Build"
+      ],
+      "files": [
+        {
+          "file": ".github/workflows/build-firmware.yml",
+          "added": "11",
+          "deleted": "9"
+        }
+      ],
+      "summary": ".github/workflows/build-firmware.yml (+11/-9)"
+    },
+    {
+      "sha": "759cf1c1d2213194c83f1558af372f0a9d83ad2e",
+      "shortSha": "759cf1c",
+      "date": "2026-12-13T15:05:56+01:00",
+      "title": "Update build-firmware.yml",
+      "modules": [
+        "CI / Build"
+      ],
+      "files": [
+        {
+          "file": ".github/workflows/build-firmware.yml",
+          "added": "9",
+          "deleted": "9"
+        }
+      ],
+      "summary": ".github/workflows/build-firmware.yml (+9/-9)"
+    },
+    {
+      "sha": "d18a562c3dad264f8959cbda48daf864530cbaca",
+      "shortSha": "d18a562",
+      "date": "2026-12-13T15:02:26+01:00",
+      "title": "Add GitHub Actions workflow for ESP32 firmware build",
+      "modules": [
+        "CI / Build"
+      ],
+      "files": [
+        {
+          "file": ".github/workflows/build-firmware.yml",
+          "added": "44",
+          "deleted": "0"
+        }
+      ],
+      "summary": ".github/workflows/build-firmware.yml (+44/-0)"
+    },
+    {
+      "sha": "96ff4df81445e86dbff0beaff5dc5a57fe4ca335",
+      "shortSha": "96ff4df",
+      "date": "2026-12-13T14:59:05+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino_flashed.bin",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "31514e89cf694d7806dff59a946d3536233adcca",
+      "shortSha": "31514e8",
+      "date": "2026-12-13T14:58:58+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.partitions_flashed.bin",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "79d20e6bb700f030622b80fdfce8d8c8634494f6",
+      "shortSha": "79d20e6",
+      "date": "2026-12-13T14:58:51+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.partitions.bin",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "2d42f90bf3691c599f8d531800e5c40ffb353211",
+      "shortSha": "2d42f90",
+      "date": "2026-12-13T14:58:43+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.map",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "4e1eeb70c9c34c914582d6783ab6ba8cda43f391",
+      "shortSha": "4e1eeb7",
+      "date": "2026-12-13T14:58:34+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.elf",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "fe608ece6a57e3137be0290f765f62533131ff91",
+      "shortSha": "fe608ec",
+      "date": "2026-12-13T14:58:26+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.bootloader_flashed.bin",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "9d72bd82f0b55f93f07e179b3e438e52b52cb4e9",
+      "shortSha": "9d72bd8",
+      "date": "2026-12-13T14:58:19+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.bootloader.bin",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "fc58e2eb03141d04c48f37e99b14d41f815f4750",
+      "shortSha": "fc58e2e",
+      "date": "2026-12-13T14:58:10+01:00",
+      "title": "Delete firmware/sketch_e36_cluster.ino.bin",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "e1b0db9ec696a92c164b2eee8409993b12956bd9",
+      "shortSha": "e1b0db9",
+      "date": "2026-12-13T14:58:03+01:00",
+      "title": "Delete firmware/sdkconfig",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "26e315e6f9a2e7ba3b12bef839aef9b37ef93be2",
+      "shortSha": "26e315e",
+      "date": "2026-12-13T14:57:54+01:00",
+      "title": "Delete firmware/partitions.csv",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    },
+    {
+      "sha": "4ba2fbf33253d95bad2acba3ce1da21cdad0aebc",
+      "shortSha": "4ba2fbf",
+      "date": "2026-12-13T14:57:45+01:00",
+      "title": "Delete firmware/manifest.json",
+      "modules": [],
+      "files": [],
+      "summary": ""
+    }
+  ]
+}
