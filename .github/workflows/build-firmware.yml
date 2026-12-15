@@ -118,12 +118,15 @@ jobs:
                   if len(parts) != 3:
                       continue
                   adds, dels, path = parts
-                  if path.startswith("firmware/"):
+                  if not (path.endswith(".ino") or path.endswith(".h") or path.startswith("custom_fonts/")):
                       continue
                   files.append({"file": path, "added": adds, "deleted": dels})
                   mod = MODULE_MAP.get(path)
                   if mod and mod not in modules:
                       modules.append(mod)
+
+              if not files:
+                  continue
 
               file_summary = ", ".join(
                   f"{f['file']} (+{f['added']}/-{f['deleted']})" for f in files[:4]
