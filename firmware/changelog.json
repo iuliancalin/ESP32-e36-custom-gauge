@@ -1,7 +1,30 @@
 {
-  "latestVersion": "1.0.10",
+  "latestVersion": "1.0.11",
   "binSizeBytes": 4194304,
   "entries": [
+    {
+      "sha": "e8c864d6e766242a8ff8ef4abfd04eab345bf10f",
+      "shortSha": "e8c864d",
+      "date": "2026-12-16T17:22:42+01:00",
+      "title": "Move oil warmup bar to vertical pill on right side of oil temp",
+      "modules": [
+        "Oil Warmup Bar",
+        "Core / Layout"
+      ],
+      "files": [
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "28",
+          "deleted": "23"
+        },
+        {
+          "file": "sketch_e36_cluster.ino",
+          "added": "1",
+          "deleted": "1"
+        }
+      ],
+      "summary": "oil_warmup_bar.h (+28/-23), sketch_e36_cluster.ino (+1/-1)"
+    },
     {
       "sha": "dd35b9434ae436e4959946846bc94fba993a0f53",
       "shortSha": "dd35b94",
@@ -206,40 +229,6 @@
         }
       ],
       "summary": "oil_warmup_bar.h (+1/-1)"
-    },
-    {
-      "sha": "48424b2fe16f4dd57b43362addbf0c6aa9dd8793",
-      "shortSha": "48424b2",
-      "date": "2026-10-23T18:32:56+02:00",
-      "title": "Modify drawOilWarmupBar to include battery voltage",
-      "modules": [
-        "Oil Warmup Bar"
-      ],
-      "files": [
-        {
-          "file": "oil_warmup_bar.h",
-          "added": "19",
-          "deleted": "2"
-        }
-      ],
-      "summary": "oil_warmup_bar.h (+19/-2)"
-    },
-    {
-      "sha": "7269fc58114ae08ea55133417ae4fea6eb8e7198",
-      "shortSha": "7269fc5",
-      "date": "2026-10-23T18:32:35+02:00",
-      "title": "Adjust crank voltage thresholds and add timeout handling",
-      "modules": [
-        "Crank Voltage"
-      ],
-      "files": [
-        {
-          "file": "crank_voltage.h",
-          "added": "27",
-          "deleted": "13"
-        }
-      ],
-      "summary": "crank_voltage.h (+27/-13)"
     }
   ]
 }
