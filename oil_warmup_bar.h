@@ -7,17 +7,18 @@
 
 extern Adafruit_ST7789 tft;
 
-// Geometry configuration (full-width thin bar right under top row, Y=91..99)
-const int WARMUP_BOX_X = 0;
-const int WARMUP_BOX_Y = 92;
-const int WARMUP_BOX_W = 320;
-const int WARMUP_BOX_H = 6;
+// Geometry configuration (vertical pill on the right side of oilTempUI: X=159, Y=35, W=155, H=56)
+const int WARMUP_BOX_X = 303;
+const int WARMUP_BOX_Y = 39;
+const int WARMUP_BOX_W = 9;
+const int WARMUP_BOX_H = 48;
 
-// Full-screen width thin progress bar (6px tall, 320px wide, right below top row)
-const int WARMUP_BAR_W = 320;
-const int WARMUP_BAR_H = 6;
+// Vertical pill progress bar (9px wide — half of old 18px height, 48px tall)
+const int WARMUP_BAR_W = 9;
+const int WARMUP_BAR_H = 48;
 const int WARMUP_BAR_X = WARMUP_BOX_X;
 const int WARMUP_BAR_Y = WARMUP_BOX_Y;
+const uint16_t WARMUP_BG_COLOR = 0x0800; // Matches oilTempUI COLOR_DARK_ORANGE
 
 // Temperature thresholds
 const float TEMP_BAR_START  = -5.0; // Starts filling at -5°C
@@ -49,16 +50,16 @@ inline void drawOilWarmupBar(float currentTemp, bool isDisconnected, float batte
   // If the engine is off (voltage resting below ~13.0V), hide/clear the warmup bar box
   if (batteryVoltage < CHARGING_THRESHOLD) {
     if (wasActive || !firstClearDone) {
-      tft.fillRect(WARMUP_BOX_X, WARMUP_BOX_Y, WARMUP_BOX_W, WARMUP_BOX_H, ST77XX_BLACK);
+      tft.fillRect(WARMUP_BOX_X, WARMUP_BOX_Y, WARMUP_BOX_W, WARMUP_BOX_H, WARMUP_BG_COLOR);
       wasActive = false;
       firstClearDone = true;
     }
-    return; // Exit early, keeping the box black and hidden
+    return; // Exit early, keeping the box hidden
   }
 
   // Engine is running / charging
   if (!wasActive || !firstClearDone) {
-    tft.fillRect(WARMUP_BOX_X, WARMUP_BOX_Y, WARMUP_BOX_W, WARMUP_BOX_H, ST77XX_BLACK);
+    tft.fillRect(WARMUP_BOX_X, WARMUP_BOX_Y, WARMUP_BOX_W, WARMUP_BOX_H, WARMUP_BG_COLOR);
     lastDrawnTemp = -999.0f;
     lastDrawnState = STATE_UNKNOWN;
     wasActive = true;
@@ -126,25 +127,29 @@ inline void drawOilWarmupBar(float currentTemp, bool isDisconnected, float batte
   lastDrawnTemp = currentTemp;
   lastDrawnState = currentState;
 
-  // Calculate Bar Fill (maps TEMP_BAR_START -> TEMP_FULL_READY to 0% -> 100%)
-  int innerW = WARMUP_BAR_W;
-  int innerH = WARMUP_BAR_H;
-  int fillW = 0;
+  // Draw pill outline with rounded corners
+  tft.drawRoundRect(WARMUP_BAR_X, WARMUP_BAR_Y, WARMUP_BAR_W, WARMUP_BAR_H, 4, barColor);
+
+  // Calculate vertical fill (bottom -> top, maps TEMP_BAR_START -> TEMP_FULL_READY to 0% -> 100%)
+  int innerW = WARMUP_BAR_W - 4;
+  int innerH = WARMUP_BAR_H - 4;
+  int fillH = 0;
 
   if (!isDisconnected && currentTemp > -900.0) {
     float progress = (currentTemp - TEMP_BAR_START) / (TEMP_FULL_READY - TEMP_BAR_START);
     if (progress < 0.0) progress = 0.0;
     if (progress > 1.0) progress = 1.0;
-    fillW = (int)(progress * innerW);
+    fillH = (int)(progress * innerH);
   }
 
-  // Draw active filled portion
-  if (fillW > 0) {
-    tft.fillRect(WARMUP_BAR_X, WARMUP_BAR_Y, fillW, innerH, barColor);
+  // Clear unfilled top portion
+  int emptyH = innerH - fillH;
+  if (emptyH > 0) {
+    tft.fillRect(WARMUP_BAR_X + 2, WARMUP_BAR_Y + 2, innerW, emptyH, WARMUP_BG_COLOR);
   }
-  // Clear unfilled portion to pure black
-  if (innerW - fillW > 0) {
-    tft.fillRect(WARMUP_BAR_X + fillW, WARMUP_BAR_Y, innerW - fillW, innerH, ST77XX_BLACK);
+  // Draw active filled bottom portion
+  if (fillH > 0) {
+    tft.fillRect(WARMUP_BAR_X + 2, WARMUP_BAR_Y + 2 + emptyH, innerW, fillH, barColor);
   }
 }
 

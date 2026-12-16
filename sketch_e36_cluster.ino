@@ -170,7 +170,7 @@ void loop() {
   // --- DYNAMIC TEMPERATURE UPDATE ---
   if (abs(oilTemp - lastOilTemp) >= 1.0) {
     int clearX = oilTempUI.boxX + oilTempUI.offsetX;
-    int clearW = oilTempUI.boxW - oilTempUI.offsetX;
+    int clearW = oilTempUI.boxW - oilTempUI.offsetX - 14; // Leave room for right-side warmup pill
     tft.fillRect(clearX, oilTempUI.boxY, clearW, oilTempUI.boxH, COLOR_DARK_ORANGE);
 
     tft.setFont(&DS_Digital_Bold12pt7b);
