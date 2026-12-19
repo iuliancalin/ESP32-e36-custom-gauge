@@ -1,7 +1,70 @@
 {
-  "latestVersion": "1.0.11",
+  "latestVersion": "1.0.13",
   "binSizeBytes": 4194304,
   "entries": [
+    {
+      "sha": "a91a3b5f87a643e4fdcdc7112712d418872cc0ac",
+      "shortSha": "a91a3b5",
+      "date": "2026-12-19T10:52:53+01:00",
+      "title": "Add V1/V2 board profiles, NV3006B display support, and wider oil warmup pill",
+      "modules": [
+        "Illumination",
+        "Comfort Blinker",
+        "Crank Voltage",
+        "Oil Warmup Bar",
+        "Sensors",
+        "Core / Layout",
+        "Wiper"
+      ],
+      "files": [
+        {
+          "file": "Illumination.h",
+          "added": "5",
+          "deleted": "5"
+        },
+        {
+          "file": "board_config.h",
+          "added": "63",
+          "deleted": "0"
+        },
+        {
+          "file": "comfort_blinker.h",
+          "added": "1",
+          "deleted": "7"
+        },
+        {
+          "file": "crank_voltage.h",
+          "added": "8",
+          "deleted": "1"
+        },
+        {
+          "file": "nv3006b_display.h",
+          "added": "135",
+          "deleted": "0"
+        },
+        {
+          "file": "oil_warmup_bar.h",
+          "added": "13",
+          "deleted": "5"
+        },
+        {
+          "file": "sensor_parameter.h",
+          "added": "1",
+          "deleted": "4"
+        },
+        {
+          "file": "sketch_e36_cluster.ino",
+          "added": "53",
+          "deleted": "12"
+        },
+        {
+          "file": "wiper.h",
+          "added": "1",
+          "deleted": "4"
+        }
+      ],
+      "summary": "Illumination.h (+5/-5), board_config.h (+63/-0), comfort_blinker.h (+1/-7), crank_voltage.h (+8/-1) (+5 more)"
+    },
     {
       "sha": "e8c864d6e766242a8ff8ef4abfd04eab345bf10f",
       "shortSha": "e8c864d",
@@ -178,57 +241,6 @@
         }
       ],
       "summary": "crank_voltage.h (+1/-2), oil_warmup_bar.h (+5/-4), sketch_e36_cluster.ino (+1/-1)"
-    },
-    {
-      "sha": "3b82908d0570a414c57a348fd6bae338999e765d",
-      "shortSha": "3b82908",
-      "date": "2026-10-23T18:50:55+02:00",
-      "title": "Refactor crank voltage thresholds and baseline handling",
-      "modules": [
-        "Crank Voltage"
-      ],
-      "files": [
-        {
-          "file": "crank_voltage.h",
-          "added": "36",
-          "deleted": "22"
-        }
-      ],
-      "summary": "crank_voltage.h (+36/-22)"
-    },
-    {
-      "sha": "6ff481d17d57b8a0cd92828e0c21fd92c96f9425",
-      "shortSha": "6ff481d",
-      "date": "2026-10-23T18:46:54+02:00",
-      "title": "Reduce crank display duration from 10000ms to 5000ms",
-      "modules": [
-        "Crank Voltage"
-      ],
-      "files": [
-        {
-          "file": "crank_voltage.h",
-          "added": "1",
-          "deleted": "1"
-        }
-      ],
-      "summary": "crank_voltage.h (+1/-1)"
-    },
-    {
-      "sha": "cec3726e22bfe0602c66fb9c3f4d0df5d9d1eeb3",
-      "shortSha": "cec3726",
-      "date": "2026-10-23T18:38:17+02:00",
-      "title": "Change barColor for STATE_COLD to a new value",
-      "modules": [
-        "Oil Warmup Bar"
-      ],
-      "files": [
-        {
-          "file": "oil_warmup_bar.h",
-          "added": "1",
-          "deleted": "1"
-        }
-      ],
-      "summary": "oil_warmup_bar.h (+1/-1)"
     }
   ]
 }
