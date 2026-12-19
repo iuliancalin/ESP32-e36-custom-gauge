@@ -28,9 +28,6 @@
   #define PIN_IN2_RIGHT_SW  18
   #define PIN_RELAY_LEFT    27
   #define PIN_RELAY_RIGHT   14
-
-  #define WIPER_IN_PIN      -1
-  #define WIPER_OUT_PIN     -1
 #endif
 
 #ifdef HW_V2
