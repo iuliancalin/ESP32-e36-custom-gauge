@@ -1,7 +1,29 @@
 {
-  "latestVersion": "1.0.13",
+  "latestVersion": "1.0.14",
   "binSizeBytes": 4194304,
   "entries": [
+    {
+      "sha": "7c203a5e6f64cace89a32acaeb4381e5cc699dfe",
+      "shortSha": "7c203a5",
+      "date": "2026-12-19T11:36:54+01:00",
+      "title": "Exclude wiper feature from HW_V1 build (V2 only)",
+      "modules": [
+        "Core / Layout"
+      ],
+      "files": [
+        {
+          "file": "board_config.h",
+          "added": "0",
+          "deleted": "3"
+        },
+        {
+          "file": "sketch_e36_cluster.ino",
+          "added": "10",
+          "deleted": "4"
+        }
+      ],
+      "summary": "board_config.h (+0/-3), sketch_e36_cluster.ino (+10/-4)"
+    },
     {
       "sha": "a91a3b5f87a643e4fdcdc7112712d418872cc0ac",
       "shortSha": "a91a3b5",
@@ -212,35 +234,6 @@
         }
       ],
       "summary": "oil_warmup_bar.h (+5/-4), splash_screen.h (+3/-3)"
-    },
-    {
-      "sha": "8c418234a48565479cb8ac24d120c7e2087010a1",
-      "shortSha": "8c41823",
-      "date": "2026-10-23T21:00:46+02:00",
-      "title": "Fix warmup bar redraw on restart and raise crank exit threshold to 13.0V",
-      "modules": [
-        "Crank Voltage",
-        "Oil Warmup Bar",
-        "Core / Layout"
-      ],
-      "files": [
-        {
-          "file": "crank_voltage.h",
-          "added": "1",
-          "deleted": "2"
-        },
-        {
-          "file": "oil_warmup_bar.h",
-          "added": "5",
-          "deleted": "4"
-        },
-        {
-          "file": "sketch_e36_cluster.ino",
-          "added": "1",
-          "deleted": "1"
-        }
-      ],
-      "summary": "crank_voltage.h (+1/-2), oil_warmup_bar.h (+5/-4), sketch_e36_cluster.ino (+1/-1)"
     }
   ]
 }
