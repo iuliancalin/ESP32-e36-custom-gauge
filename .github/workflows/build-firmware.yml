@@ -42,12 +42,12 @@ jobs:
           cp sketch_e36_cluster.ino *.h sketch_e36_cluster/
           [ -d custom_fonts ] && cp -r custom_fonts sketch_e36_cluster/
 
-          "$PWD/bin/arduino-cli" compile --fqbn esp32:esp32:esp32 --build-property "build.extra_flags=-DHW_V1" --output-dir build_v1 sketch_e36_cluster
+          "$PWD/bin/arduino-cli" compile --fqbn esp32:esp32:esp32 --build-property "build.extra_flags=-DHW_V1 -DBitOrder=uint8_t" --output-dir build_v1 sketch_e36_cluster
           MERGED_V1=$(find build_v1 -name "*.ino.merged.bin" | head -n 1)
           cp "$MERGED_V1" firmware/sketch_e36_cluster_v1.ino.merged.bin
           cp "$MERGED_V1" firmware/sketch_e36_cluster.ino.merged.bin
 
-          "$PWD/bin/arduino-cli" compile --fqbn esp32:esp32:esp32 --build-property "build.extra_flags=-DHW_V2" --output-dir build_v2 sketch_e36_cluster
+          "$PWD/bin/arduino-cli" compile --fqbn esp32:esp32:esp32 --build-property "build.extra_flags=-DHW_V2 -DBitOrder=uint8_t" --output-dir build_v2 sketch_e36_cluster
           MERGED_V2=$(find build_v2 -name "*.ino.merged.bin" | head -n 1)
           cp "$MERGED_V2" firmware/sketch_e36_cluster_v2.ino.merged.bin
 
