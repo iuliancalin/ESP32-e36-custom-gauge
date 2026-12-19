@@ -2,13 +2,7 @@
 #define COMFORT_BLINKER_H
 
 #include <Arduino.h>
-
-// --- HARDWARE PINS (ES32C14 BOARD SPECIFICATION) ---
-#define PIN_IN1_LEFT_SW   19 // IN1 Terminal (GPIO 19)
-#define PIN_IN2_RIGHT_SW  18 // IN2 Terminal (GPIO 18)
-
-#define PIN_RELAY_LEFT    27 // CH1 Relay Output (GPIO 27)
-#define PIN_RELAY_RIGHT   14 // CH2 Relay Output (GPIO 14)
+#include "board_config.h"
 
 // Relay Logic (NO Contacts: HIGH = ON, LOW = OFF)
 #define RELAY_ON  HIGH

@@ -3,6 +3,7 @@
 
 #include <Arduino.h>
 #include <Adafruit_ST7789.h>
+#include "board_config.h"
 
 // Hardware external linkages
 extern Adafruit_ST7789 tft;
@@ -12,19 +13,18 @@ extern const uint16_t low_beam_icon[] PROGMEM;
 extern const uint16_t LOW_BEAM_WIDTH;
 extern const uint16_t LOW_BEAM_HEIGHT;
 
-// --- HARDWARE PINS (V2 MASTER SPECIFICATION) ---
-#define POT_PIN          39  // Vi1 - Standlicht / Potentiometer input for dimming
-#define PIN_ABBLENDLICHT 36  // Vi2 - Abblendlicht / Low Beam 12V Trigger
-#define TFT_BL_PIN        2  // Display Backlight Control Output
-
 // Lowered threshold to compensate for the inline protection resistor voltage drop
 const int TRIGGER_THRESHOLD = 800; 
 
 // Processes the headlight icon state AND park light duty cycle separately
 inline void updateClusterIllumination(int &lastPwmDuty, bool &lowBeamOn) {
   // 1. Check Low Beam trigger independently (ONLY for icon logic)
+#ifdef HW_V2
+  lowBeamOn = (digitalRead(PIN_ABBLENDLICHT) == LOW);
+#else
   int abblendlichtVal = analogRead(PIN_ABBLENDLICHT);
   lowBeamOn = (abblendlichtVal >= TRIGGER_THRESHOLD);
+#endif
 
   // 2. Dimming logic driven ONLY by Standlicht (POT_PIN / Vi1)
   int potValue = analogRead(POT_PIN);

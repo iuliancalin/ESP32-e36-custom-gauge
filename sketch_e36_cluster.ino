@@ -1,6 +1,11 @@
 #include <SPI.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
+#include "board_config.h"
+#ifdef HW_V2
+  #include "nv3006b_display.h"
+  #define Adafruit_ST7789 NV3006B_Display
+#endif
 
 // Custom Font Libraries
 #include "custom_fonts/DS_Digital_Bold12pt7b.h"
@@ -24,14 +29,7 @@
 #include "crank_voltage.h"
 #include "wiper.h"
 
-// --- HARDWARE PIN ASSIGNMENTS ---
-#define TFT_CS        0   // Display CS
-#define TFT_RST       16  // Display RES
-#define TFT_DC        4   // Display DC
-#define TFT_MOSI      21  // Display SDA
-#define TFT_SCLK      23  // Display SCL
-#define TFT_BL_PIN    2   // Display Backlight
-#define CRUISE_IN_PIN 5   // Cruise control input (GPIO 5)
+// --- HARDWARE PINS ARE DEFINED IN board_config.h ---
 
 // =========================================================================
 // --- PERFECT GRID UI LAYOUT (320x170 DISPLAY) ---
@@ -42,7 +40,46 @@ struct ElementLayout {
   int offsetX, offsetY; // Position of text RELATIVE to box top-left corner
 };
 
-// --- TOP ROW (2 Boxes + Divider) ---
+#ifdef HW_V2
+// --- TOP ROW (2 Boxes + Divider) for 420x116 ---
+const ElementLayout batteryUI = {
+  .boxX    = 0,   .boxY    = 4,
+  .boxW    = 205, .boxH    = 52,
+  .offsetX = 48,  .offsetY = 39
+};
+
+const ElementLayout oilTempUI = {
+  .boxX    = 211, .boxY    = 4,
+  .boxW    = 205, .boxH    = 52,
+  .offsetX = 55,  .offsetY = 39
+};
+
+const int batteryIconX = batteryUI.boxX + 5;
+const int batteryIconY = batteryUI.boxY + 10;
+
+const int oilIconX     = oilTempUI.boxX + 5;
+const int oilIconY     = oilTempUI.boxY + 10;
+
+const int dividerX = 207;
+const int dividerY = 4;
+const int dividerW = 2;
+const int dividerH = 52;
+
+// --- BOTTOM ROW (3 Boxes) for 420x116 ---
+const ElementLayout bottomLeftUI  = { .boxX = 0,   .boxY = 62, .boxW = 130, .boxH = 50, .offsetX = 0, .offsetY = 0 };
+const ElementLayout bottomMidUI   = { .boxX = 145, .boxY = 62, .boxW = 130, .boxH = 50, .offsetX = 0, .offsetY = 0 };
+const ElementLayout bottomRightUI = { .boxX = 290, .boxY = 62, .boxW = 130, .boxH = 50, .offsetX = 0, .offsetY = 0 };
+
+const int lowBeamIconX = bottomLeftUI.boxX + 45;
+const int lowBeamIconY = bottomLeftUI.boxY + 5;
+
+const int wiperIconX   = (SCREEN_WIDTH - WIPER_WIDTH) / 2;
+const int wiperIconY   = bottomMidUI.boxY + 5;
+
+const int cruiseIconX  = bottomRightUI.boxX + 45;
+const int cruiseIconY  = bottomRightUI.boxY + 5;
+#else
+// --- TOP ROW (2 Boxes + Divider) for 320x170 ---
 const ElementLayout batteryUI = {
   .boxX    = 0,   .boxY    = 35,  // Main Box Position
   .boxW    = 155, .boxH    = 56,  // Main Box Size
@@ -79,11 +116,12 @@ const ElementLayout bottomRightUI = { .boxX = 226, .boxY = 105, .boxW = 88,  .bo
 const int lowBeamIconX = bottomLeftUI.boxX + 21;  // Centered inside 93px box
 const int lowBeamIconY = bottomLeftUI.boxY + 2;
 
-const int wiperIconX   = (320 - WIPER_WIDTH) / 2;     // Centered on screen
+const int wiperIconX   = (SCREEN_WIDTH - WIPER_WIDTH) / 2;     // Centered on screen
 const int wiperIconY   = bottomMidUI.boxY + 2;
 
 const int cruiseIconX  = bottomRightUI.boxX + 21; // Centered inside 93px box
 const int cruiseIconY  = bottomRightUI.boxY + 2;
+#endif
 
 // Degree Symbol offset relative to Oil Temp text baseline Y
 const int degreeOffsetY = -29;  // Ring Y relative to text baseline Y
@@ -112,9 +150,12 @@ void setup() {
   pinMode(TFT_BL_PIN, OUTPUT);
   analogWrite(TFT_BL_PIN, 255);
   pinMode(CRUISE_IN_PIN, INPUT_PULLUP);
+#ifdef HW_V2
+  pinMode(PIN_ABBLENDLICHT, INPUT_PULLUP);
+#endif
 
   vspi->begin(TFT_SCLK, -1, TFT_MOSI, TFT_CS);
-  tft.init(170, 320);
+  tft.init(SCREEN_HEIGHT, SCREEN_WIDTH);
   tft.setRotation(1);
   tft.invertDisplay(true);
   tft.fillScreen(ST77XX_BLACK);
@@ -170,7 +211,7 @@ void loop() {
   // --- DYNAMIC TEMPERATURE UPDATE ---
   if (abs(oilTemp - lastOilTemp) >= 1.0) {
     int clearX = oilTempUI.boxX + oilTempUI.offsetX;
-    int clearW = oilTempUI.boxW - oilTempUI.offsetX - 14; // Leave room for right-side warmup pill
+    int clearW = oilTempUI.boxW - oilTempUI.offsetX - 17; // Leave room for right-side 12px warmup pill
     tft.fillRect(clearX, oilTempUI.boxY, clearW, oilTempUI.boxH, COLOR_DARK_ORANGE);
 
     tft.setFont(&DS_Digital_Bold12pt7b);

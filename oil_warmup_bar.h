@@ -7,15 +7,23 @@
 
 extern Adafruit_ST7789 tft;
 
+#ifdef HW_V2
+// Geometry configuration (vertical pill on right side of oilTempUI for 420x116)
+const int WARMUP_BOX_X = 402;
+const int WARMUP_BOX_Y = 8;
+const int WARMUP_BOX_W = 12;
+const int WARMUP_BOX_H = 44;
+#else
 // Geometry configuration (vertical pill on the right side of oilTempUI: X=159, Y=35, W=155, H=56)
-const int WARMUP_BOX_X = 303;
+const int WARMUP_BOX_X = 300;
 const int WARMUP_BOX_Y = 39;
-const int WARMUP_BOX_W = 9;
+const int WARMUP_BOX_W = 12;
 const int WARMUP_BOX_H = 48;
+#endif
 
-// Vertical pill progress bar (9px wide — half of old 18px height, 48px tall)
-const int WARMUP_BAR_W = 9;
-const int WARMUP_BAR_H = 48;
+// Vertical pill progress bar (12px wide, slightly thicker than 9px)
+const int WARMUP_BAR_W = WARMUP_BOX_W;
+const int WARMUP_BAR_H = WARMUP_BOX_H;
 const int WARMUP_BAR_X = WARMUP_BOX_X;
 const int WARMUP_BAR_Y = WARMUP_BOX_Y;
 const uint16_t WARMUP_BG_COLOR = 0x0800; // Matches oilTempUI COLOR_DARK_ORANGE

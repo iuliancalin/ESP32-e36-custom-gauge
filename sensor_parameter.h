@@ -2,10 +2,7 @@
 #define SENSOR_PARAMETER_H
 
 #include <Arduino.h>
-
-// --- UPDATED HARDWARE PINS (ES32C14 BOARD SPEC) ---
-#define VOLT_PIN       32   // Voltage Sense 
-#define OIL_TEMP_PIN   33   // Oil Temp Sensor
+#include "board_config.h"
 
 const float SERIES_RESISTOR = 51000.0; 
 const float TEMP_CALIBRATION_OFFSET = 0; 

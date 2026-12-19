@@ -20,11 +20,18 @@ extern Adafruit_ST7789 tft;
 // Display duration after crank ends (ms)
 #define CRANK_DISPLAY_MS      5000UL
 
-// bottomMidUI geometry (matches sketch_e36_cluster.ino)
+// bottomMidUI geometry
+#ifdef HW_V2
+#define CRANK_BOX_X  145
+#define CRANK_BOX_Y  62
+#define CRANK_BOX_W  130
+#define CRANK_BOX_H  50
+#else
 #define CRANK_BOX_X  92
 #define CRANK_BOX_Y  105
 #define CRANK_BOX_W  130
 #define CRANK_BOX_H  55
+#endif
 
 // Colors (must match main sketch palette)
 #define CRANK_BG_COLOR   ST77XX_BLACK
