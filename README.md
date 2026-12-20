@@ -27,21 +27,53 @@ A custom digital multi-gauge and body electronics controller for the BMW E36, ru
 
 ## 🛠 Hardware Pinout
 
+### V1 Hardware (`HW_V1` — 320×170 ST7789)
+
 | Function | ESP32 GPIO | Description |
 |---|---|---|
 | **TFT SCL (SCK)** | `GPIO 23` | SPI Clock (VSPI) |
-| **TFT SDA (MOSI)**| `GPIO 21` | SPI MOSI (VSPI) |
+| **TFT SDA (MOSI)** | `GPIO 21` | SPI MOSI (VSPI) |
 | **TFT RES (RST)** | `GPIO 16` | Display Reset |
-| **TFT DC**        | `GPIO 4`  | Data / Command |
-| **TFT CS**        | `GPIO 0`  | Chip Select |
-| **TFT Backlight** | `GPIO 2`  | PWM Dimming Control |
-| **Battery Voltage**| `GPIO 32` | Analog In (Resistor Divider) |
-| **Oil Temp (NTC)**| `GPIO 33` | Analog In (NTC Voltage Divider) |
-| **Cruise In**     | `GPIO 5`  | Digital In (Active LOW) |
+| **TFT DC** | `GPIO 4` | Data / Command |
+| **TFT CS** | `GPIO 0` | Chip Select |
+| **TFT Backlight** | `GPIO 2` | PWM Dimming Control |
+| **Battery Voltage** | `GPIO 32` | Analog In (Resistor Divider) |
+| **Oil Temp (NTC)** | `GPIO 33` | Analog In (NTC Voltage Divider) |
+| **Dimming / Standlicht** | `GPIO 39` | Analog In (Backlight Dimming) |
+| **Low Beam In** | `GPIO 36` | Analog In (12V Trigger) |
+| **Cruise In** | `GPIO 5` | Digital In (`INPUT_PULLUP`, Active LOW) |
 | **Blinker Left In** | `GPIO 19` | Turn Signal Stalk Input |
-| **Blinker Right In**| `GPIO 18` | Turn Signal Stalk Input |
+| **Blinker Right In** | `GPIO 18` | Turn Signal Stalk Input |
 | **Blinker Left Relay** | `GPIO 27` | Output to Left Relay |
-| **Blinker Right Relay**| `GPIO 14` | Output to Right Relay |
+| **Blinker Right Relay** | `GPIO 14` | Output to Right Relay |
+
+---
+
+### V2 Hardware (`HW_V2` — 420×116 NV3006B, P-MOSFET Outputs)
+
+| Function | ESP32 GPIO | Description |
+|---|---|---|
+| **TFT SCL (SCK)** | `GPIO 18` | SPI Clock |
+| **TFT SDA (MOSI)** | `GPIO 23` | SPI MOSI |
+| **TFT RES (RST)** | `GPIO 4` | Display Reset |
+| **TFT DC** | `GPIO 16` | Data / Command |
+| **TFT CS** | `GPIO 5` | Chip Select |
+| **TFT Backlight** | `GPIO 17` | PWM Dimming Control |
+| **Oil Temp (NTC)** | `GPIO 32` | Analog In (Oil Temp Sensor) |
+| **Battery Voltage** | `GPIO 33` | Analog In (Voltage Sensor) |
+| **Display Dimming In** | `GPIO 27` | Backlight Dimming Input |
+| **Low Beam In** | `GPIO 25` | Digital In (`INPUT_PULLUP`, Active LOW) |
+| **Cruise Control In** | `GPIO 26` | Digital In (`INPUT_PULLUP`, Active LOW) |
+| **Wiper Stalk In** | `GPIO 19` | Digital In (`INPUT_PULLUP`, Active LOW) |
+| **Blinker Left In** | `GPIO 21` | Digital In (`INPUT_PULLUP`, Active LOW) |
+| **Blinker Right In** | `GPIO 22` | Digital In (`INPUT_PULLUP`, Active LOW) |
+| **Blinker Left Out (`BL-L`)** | `GPIO 13` | P-MOSFET Driver Output (`HIGH` = ON) |
+| **Blinker Right Out (`BL-R`)** | `GPIO 14` | P-MOSFET Driver Output (`HIGH` = ON) |
+| **Wiper Out** | `GPIO 15` | P-MOSFET Driver Output (`HIGH` = ON) |
+| **IN_AUX6** | `GPIO 12` | Unused / Spare |
+| **IN_AUX7** | `GPIO 34` | Unused / Spare (10k hardware pull-up) |
+| **IN_AUX8** | `GPIO 35` | Unused / Spare (10k hardware pull-up) |
+| **UART TX / RX** | `GPIO 1` / `GPIO 3` | Serial Programming / Debug |
 
 ---
 
